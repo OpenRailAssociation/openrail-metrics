@@ -68,6 +68,15 @@ projects:
       - url: https://github.com/OpenRailAssociation/msc-viewer.git
         branches: [main]
 
+  - id: oscal4rail
+    name: OSCAL4Rail
+    stage: onboarded
+    joined: 2026-09-30
+    description: "OSCAL4Rail is an open standard and toolset for making railway governance machine-readable, schema-validated, versionable, and diffable. It extends the NIST OSCAL standard with a railway-specific profile and models the regulatory cascade from EU level down to company-specific implementation."
+    repos:
+      - url: https://github.com/OpenRailAssociation/oscal4rail.git
+        branches: [main]
+
   # Administrative Projects
   - id: administrative
     name: Administrative Projects
@@ -97,6 +106,8 @@ projects:
       - url: https://github.com/OpenRailAssociation/openrail-ansible.git
         branches: [main]
       - url: https://github.com/OpenRailAssociation/openrail-dns.git
+        branches: [main]
+      - url: https://github.com/OpenRailAssociation/openrail-metrics.git
         branches: [main]
       - url: https://github.com/OpenRailAssociation/openrail-org-config.git
         branches: [main]
