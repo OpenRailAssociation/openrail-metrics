@@ -3,7 +3,7 @@
 import subprocess
 from pathlib import Path
 from typing import List, Dict
-from datetime import date
+from datetime import date, timedelta
 import re
 
 from .identity import normalize_email
@@ -60,10 +60,12 @@ def extract_commits(repo_path: Path, from_date: date, to_date: date, branches: L
     else:
         branch_args = ['--branches']
 
+    # git reads a bare date as that day at the current time of day, so
+    # query with a day of margin and filter on the commit's own date below.
     result = subprocess.run([
         'git', '-C', str(repo_path), 'log',
-        f'--since={from_date.isoformat()}',
-        f'--until={to_date.isoformat()}',
+        f'--since={(from_date - timedelta(days=1)).isoformat()}',
+        f'--until={(to_date + timedelta(days=2)).isoformat()}',
         f'--pretty=format:{format_str}',
         *branch_args
     ], capture_output=True, text=True, check=True)
@@ -78,6 +80,8 @@ def extract_commits(repo_path: Path, from_date: date, to_date: date, branches: L
             continue
 
         commit_hash, email, commit_date, parents = parts
+        if not from_date <= date.fromisoformat(commit_date[:10]) <= to_date:
+            continue
         parent_count = len(parents.split()) if parents else 0
 
         commits.append({
