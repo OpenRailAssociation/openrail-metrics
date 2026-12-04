@@ -128,7 +128,6 @@ def generate_activity_heatmap(metrics: Dict, projects: list, output_path: Path, 
 
     ax.set_title(f'Activity Trend: Commits per Project per Month ({months}-month view)')
     ax.set_xlabel('Month')
-    ax.set_ylabel('Project')
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=150)
@@ -262,6 +261,9 @@ def generate_project_org_stacked_chart(project_id: str, project_name: str, metri
         ax.bar(month_list, data_by_org[org], bottom=bottom, label=org, color=colors[i])
         bottom += np.array(data_by_org[org])
 
+    # Zero-height bars on top of a stack are sticky edges that suppress the
+    # default margin, so the highest bar would touch the frame.
+    ax.set_ylim(0, max(bottom.max(), 1) * 1.08)
     ax.set_xlabel('Month')
     ax.set_ylabel('Commits')
     ax.set_title(f'{project_name} - Activity Trend by Organization')
