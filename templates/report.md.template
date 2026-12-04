@@ -82,6 +82,8 @@ This report is generated from Git commit history across all OpenRail project rep
 
 **Branch filtering**: Only commits from main branches (main, master, or dev as specified per repository) are included in the metrics. Feature branches and unmerged work are excluded to focus on production-ready code.
 
+**Project start**: Commits of an incubated project are counted from the first full month after it joined OpenRail, as recorded in the official project list of the Technical Committee. A project accepted on 10 June is counted from 1 July. Work done before a project joined is not part of its OpenRail metrics. Administrative projects are counted for the whole reporting period.
+
 All data is extracted from public Git repositories and aggregated without storing any personally identifiable information in the output reports.
 
 <div class="page-break"></div>

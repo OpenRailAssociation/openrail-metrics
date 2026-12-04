@@ -3,6 +3,10 @@ projects:
   - id: osrd
     name: OSRD
     stage: qualified
+    joined: 2024-02-02
+    transitions:
+      - stage: qualified
+        date: 2025-02-25
     description: "OSRD (Open Source Railway Designer) is an open source web application for railway infrastructure design, capacity analysis, timetabling and simulation. It provides tools for designing railway networks, analyzing capacity constraints, and optimizing train schedules in a collaborative environment."
     repos:
       - url: https://github.com/OpenRailAssociation/osrd.git
@@ -16,6 +20,7 @@ projects:
   - id: rcm-oss
     name: RCM OSS
     stage: onboarded
+    joined: 2024-03-14
     description: "RCM-DX (Rail Condition Monitoring Data eXchange) is an open data format specification for railway diagnostic data. Based on the HDF5 format, it enables easy accessibility and visualization of railway condition monitoring data from mobile and stationary measuring systems, facilitating data exchange between railway companies and suppliers."
     repos:
       - url: https://github.com/OpenRailAssociation/rcm-dx.git
@@ -26,6 +31,7 @@ projects:
   - id: dac-migration-dss
     name: DAC Migration DSS
     stage: onboarded
+    joined: 2024-04-15
     description: "The Digital Automatic Coupler Migration Decision Support System helps plan the retrofit of approximately 500,000 European freight wagons from screw couplers to digital automatic couplers. This strategic planning tool supports rail undertakings, wagon owners, and workshops in coordinating this unprecedented industry-wide migration."
     repos:
       - url: https://github.com/OpenRailAssociation/dac-migration-dss.git
@@ -36,6 +42,7 @@ projects:
   - id: netzgrafik-editor
     name: Netzgrafik-Editor
     stage: onboarded
+    joined: 2024-06-21
     description: "Netzgrafik-Editor is a powerful software for creating, modifying, and analyzing regular-interval timetables. Originally developed by Swiss Federal Railways (SBB), it provides an intuitive graphical interface for timetable planning with real-time analysis capabilities, applicable across various transportation domains including rail, bus, and logistics planning."
     repos:
       - url: https://github.com/OpenRailAssociation/netzgrafik-editor-frontend.git
@@ -46,6 +53,7 @@ projects:
   - id: liblrs
     name: liblrs
     stage: onboarded
+    joined: 2024-07-12
     description: "liblrs is a flexible, high-performance library for working with Linear Referencing Systems (LRS) and geographical data in the railway context. It enables manipulation of reference points along railway lines, handling complex edge cases like displaced anchors, varying distances, and multiple coordinate systems, with bindings for Rust, Python, and JavaScript."
     repos:
       - url: https://github.com/OpenRailAssociation/liblrs.git
@@ -54,6 +62,7 @@ projects:
   - id: msc-viewer
     name: MscViewer
     stage: onboarded
+    joined: 2026-06-10
     description: "MscViewer is a toolkit for managing Nokia MSC/MSS (Mobile Switching Center) configurations through a modern web interface. It visualizes configuration hierarchies, relationships, and dependency graphs, renders configurations in geographical context on a map, and includes an AI agent for querying configurations in natural language and generating MSC/MSS commands. It is tailored to railway telecommunication needs such as GSM-R."
     repos:
       - url: https://github.com/OpenRailAssociation/msc-viewer.git

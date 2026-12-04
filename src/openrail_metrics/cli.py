@@ -75,6 +75,9 @@ def _extract_metrics(projects_path, report_path, cache_dir, org_map, output_path
     for project in cfg.projects:
         project_id = project['id']
         click.echo(f"\nProject: {project['name']}")
+        project_from_date = config.counting_start(project, extended_from_date)
+        if project_from_date > extended_from_date:
+            click.echo(f"  Counting from {project_from_date} (first full month after joining)")
 
         for repo in project['repos']:
             # Handle both old format (string) and new format (dict with url and branches)
@@ -89,7 +92,7 @@ def _extract_metrics(projects_path, report_path, cache_dir, org_map, output_path
             repo_name = git_ops.sanitize_repo_name(repo_url)
             repo_path = cache_dir / f"{repo_name}.git"
 
-            commits = git_ops.extract_commits(repo_path, extended_from_date, cfg.to_date, branches)
+            commits = git_ops.extract_commits(repo_path, project_from_date, cfg.to_date, branches)
             commits = [c for c in commits if not c['is_merge']]
             click.echo(f"    Found {len(commits)} human commits")
 
